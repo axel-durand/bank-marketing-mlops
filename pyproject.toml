@@ -26,4 +26,8 @@ dev = [
     "ipykernel>=7.4.0",
     "matplotlib-inline>=0.2.2",
     "pytest>=9.2.0",
+    "ruff>=0.17.6",
 ]
+[tool.ruff]
+line-length = 100
+lint.select = ["E", "F", "I", "B", "UP"] # erreurs, imports, pièges, syntaxe moderne
