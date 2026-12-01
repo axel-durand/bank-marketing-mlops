@@ -22,3 +22,5 @@ def charger_et_decouper() -> tuple[
     X_temp, y_temp, test_size=VAL_SIZE, random_state=SEED, stratify=y_temp
  )
  return X_train, X_val, X_test, y_train, y_val, y_test # dans cet ordre
+
+####sssss
