@@ -29,7 +29,9 @@ NUMERIQUES = [
     "deja_contacte",
     "solde_negatif",
     "nb_contacts_total",
-]  # les 9 colonnes de nombres (int64), dont 3 de la séance 2
+    "nb_credits",
+]
+
 CATEGORIELLES = [
     "job",
     "marital",
@@ -40,8 +42,9 @@ CATEGORIELLES = [
     "contact",
     "poutcome",
     "tranche_age",
-]  # les 9 colonnes de texte (object), sauf month
-TAUX_MOIS = ["month"]  # le mois → son taux de « oui » (taux_mois, séance 2)
+]
+
+TAUX_MOIS = ["month"]
 
 MODELES = ["logreg", "hgb", "rf", "knn"]  # à compléter : "rf", "knn"
 SCALERS = {
