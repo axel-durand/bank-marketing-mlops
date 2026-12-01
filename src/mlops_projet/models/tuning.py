@@ -16,13 +16,13 @@ GRILLES = {
 def rechercher(model: str, scaler: str, X, y) -> GridSearchCV:
     """Essaie toutes les combinaisons de la grille en validation croisée, garde la meilleure."""
     recherche = GridSearchCV(
-        build_pipeline(model, scaler),  
+        build_pipeline(model, scaler),
         GRILLES[model],
-        scoring="average_precision", 
-        cv=StratifiedKFold(3, shuffle=True, random_state=42), 
-        n_jobs=-1, 
+        scoring="average_precision",
+        cv=StratifiedKFold(3, shuffle=True, random_state=42),
+        n_jobs=-1,
     )
-    return recherche.fit(X, y) 
+    return recherche.fit(X, y)
 
 
 def main() -> None:
@@ -32,9 +32,9 @@ def main() -> None:
     args = parser.parse_args()
 
     X_train, X_val, X_test, y_train, y_val, y_test = charger_et_decouper()
-    recherche = rechercher(args.model, args.scaler, X_train, y_train) 
+    recherche = rechercher(args.model, args.scaler, X_train, y_train)
 
-    resultats = recherche.cv_results_  
+    resultats = recherche.cv_results_
     print(f"--- {args.model} / {args.scaler} ---")
     for params, score in zip(resultats["params"], resultats["mean_test_score"], strict=True):
         print(f"{params} : {score:.3f}")
