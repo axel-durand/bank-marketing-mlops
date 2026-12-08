@@ -22,3 +22,14 @@ et il a aussi la meilleure PR AUC. En bonus, il est plus rapide que rf.
 
 La validation sert à choisir, le test à annoncer. Si on choisit sur le test, on garde le
 modèle qui a eu de la chance sur ces clients, et le coût annoncé devient trop optimiste.
+## Partie 4 : registre de modèles
+
+### 1. Pourquoi l'API chargera-t-elle @champion, et non version 2 ?
+
+L'alias suit le modèle en production : pour en changer, on déplace @champion, sans toucher
+au code de l'API ni la redéployer. Avec « version 2 » écrit en dur, il faudrait modifier le code.
+
+### 2. Pourquoi le challenger doit-il être un autre type de modèle ?
+
+C'est la solution de secours : si hgb a un problème (bug, dérive des données), un modèle
+du même type risque d'avoir le même problème. Un autre type (rf) échoue différemment.
