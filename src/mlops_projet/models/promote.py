@@ -20,8 +20,9 @@ def main() -> None:
     for alias, run in [("champion", champion), ("challenger", challenger)]:
         version = client.search_model_versions(f"run_id = '{run.run_id}'")[0].version
         client.set_registered_model_alias(MODEL_NAME, alias, version)  # pose l'alias
-        print(f"@{alias} : version {version}, {run['params.model']} "
-              f"({run['metrics.cout_val']:.0f} €)")
+        print(
+            f"@{alias} : version {version}, {run['params.model']} ({run['metrics.cout_val']:.0f} €)"
+        )
 
 
 if __name__ == "__main__":
