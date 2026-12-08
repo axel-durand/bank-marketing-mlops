@@ -29,7 +29,6 @@ def main() -> None:
     parser.add_argument("--register", action="store_true")
     args = parser.parse_args()
 
-
     X_train, X_val, X_test, y_train, y_val, y_test = charger_et_decouper()
     md5 = hashlib.md5(open(DATA_PATH, "rb").read()).hexdigest()  # empreinte des données
     dirty = (
@@ -80,7 +79,6 @@ def main() -> None:
             skops_trusted_types=TRUSTED_TYPES,
             registered_model_name=MODEL_NAME if args.register else None,
         )
-        
 
     print(f"{args.model}-{args.scaler} : seuil={seuil}, cout_val={cout_val:.0f} €")
 
