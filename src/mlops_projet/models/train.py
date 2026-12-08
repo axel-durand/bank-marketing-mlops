@@ -12,6 +12,8 @@ from mlops_projet.models.evaluate import cout_metier, meilleur_seuil
 from mlops_projet.models.pipeline import MODELES, SCALERS
 from mlops_projet.models.tuning import rechercher
 
+MODEL_NAME = "bank-marketing"
+
 SEUILS = np.round(np.arange(0.05, 0.55, 0.05), 2)  # 0.05, 0.10, ..., 0.50
 TRUSTED_TYPES = [
     "sklearn.ensemble._hist_gradient_boosting.predictor.TreePredictor",
@@ -24,7 +26,9 @@ def main() -> None:
     parser = argparse.ArgumentParser()  # lit --model et --scaler dans le terminal
     parser.add_argument("--model", default="logreg", choices=MODELES)
     parser.add_argument("--scaler", default="standard", choices=list(SCALERS))
+    parser.add_argument("--register", action="store_true")
     args = parser.parse_args()
+
 
     X_train, X_val, X_test, y_train, y_val, y_test = charger_et_decouper()
     md5 = hashlib.md5(open(DATA_PATH, "rb").read()).hexdigest()  # empreinte des données
@@ -36,6 +40,8 @@ def main() -> None:
         ).stdout
         != ""
     )
+    if args.register and dirty:
+        raise SystemExit("Refusé: commitez d'abord avant --register.")
 
     mlflow.set_tracking_uri("sqlite:///mlflow.db")  # où MLflow range les runs
     mlflow.set_experiment("bank-marketing")  # le dossier des runs du projet
@@ -66,12 +72,15 @@ def main() -> None:
                 "cout_test": cout_metier(y_test, proba_test, seuil),  # ANNONCER
             }
         )
-        mlflow.set_tags({"data_md5": md5, "git_dirty": dirty})  # quelles données, quel code
+
+        mlflow.set_tags({"data_md5": md5, "git_dirty": dirty, "candidat": args.register})
         mlflow.sklearn.log_model(
             pipeline,
-            name="model",  # le modèle lui-même
+            name="model",
             skops_trusted_types=TRUSTED_TYPES,
+            registered_model_name=MODEL_NAME if args.register else None,
         )
+        
 
     print(f"{args.model}-{args.scaler} : seuil={seuil}, cout_val={cout_val:.0f} €")
 
